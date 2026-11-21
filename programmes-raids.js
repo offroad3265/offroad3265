@@ -9,69 +9,6 @@
    ========================================================= */
 
 window.OFFROAD_PROGRAMMES = window.OFFROAD_PROGRAMMES || {
-  "maroc-2026": {
-    modele: "global",
-    nb_jours: 8,
-    distance_totale: "Environ 1 160 km",
-    jours: [
-      {
-        jour: 1,
-        repere: "J-1 • 7 NOVEMBRE",
-        titre: "Arrivée à Errachidia",
-        distance: "Accueil",
-        texte: "Accueil des participants à l’hôtel, installation et briefing général du raid."
-      },
-      {
-        jour: 2,
-        repere: "J1 (environ 200 km)",
-        titre: "Errachidia → Merzouga",
-        distance: "",
-        texte: "Cap au sud par les pistes du Tafilalet, entre plateaux désertiques, oueds asséchés, villages isolés et premières zones sablonneuses. À midi, halte dans un restaurant typiquement marocain, puis direction Merzouga. Le décor devient progressivement saharien jusqu’à l’apparition spectaculaire des dunes de l’Erg Chebbi."
-      },
-      {
-        jour: 3,
-        repere: "J2",
-        titre: "Erg Chebbi • Journée dunes",
-        distance: "Journée dunes",
-        texte: "Journée consacrée à l’exploration de l’Erg Chebbi, accompagné d’un guide local. Cap sur les grandes dunes pour une immersion au cœur du désert. À midi, pause déjeuner au cœur de l’Erg avant de reprendre l’aventure dans les dunes. <em>(Possibilité de journée libre pour les participants qui ne souhaitent pas prendre part à cette journée.)</em>"
-      },
-      {
-        jour: 4,
-        repere: "J3 (environ 260 km)",
-        titre: "Merzouga → Zagora",
-        distance: "",
-        texte: "Cap vers Taouz, Ouzina et Ramlia, sur une superbe succession de pistes sahariennes, entre sable, fesh-fesh, plateaux rocailleux et grandes étendues désertiques. À midi, arrêt en plein désert pour un barbecue façon bivouac : grillades, puis longues pistes rapides et sauvages vers Zagora."
-      },
-      {
-        jour: 5,
-        repere: "J4 (environ 200 km)",
-        titre: "Zagora → M’Hamid → Zagora",
-        distance: "",
-        texte: "Départ de Zagora en direction de M’Hamid, entre pistes désertiques, passages sablonneux. À midi, pause déjeuner aux portes du désert avant de reprendre les pistes. L’après-midi, retour vers Zagora par un itinéraire au fil des paysages de la vallée du Drâa."
-      },
-      {
-        jour: 6,
-        repere: "J5 (environ 280 km)",
-        titre: "Zagora → Merzouga",
-        distance: "",
-        texte: "Départ de Zagora pour une grande traversée en direction de Merzouga, entre pistes désertiques, plateaux rocailleux et vastes étendues sahariennes. À midi, pause déjeuner au cœur du désert avant de reprendre les pistes vers l’Erg Chebbi. En fin de journée, arrivée dans les dunes pour rejoindre notre bivouac. Dîner et nuit sous les étoiles, au cœur de l’Erg."
-      },
-      {
-        jour: 7,
-        repere: "J6 (environ 220 km)",
-        titre: "Merzouga → Errachidia",
-        distance: "",
-        texte: "Dernier départ depuis Merzouga pour une ultime journée de pistes à travers les grands espaces désertiques en direction d’Errachidia. À midi, halte déjeuner sur un site emblématique bien connu des passionnés de raids et de rallyes. L’après-midi, derniers kilomètres de pistes avant de rejoindre Errachidia et de clôturer cette aventure marocaine."
-      },
-      {
-        jour: 8,
-        repere: "RETOUR • 14 NOVEMBRE",
-        titre: "Départ des participants",
-        distance: "Départ",
-        texte: "Petit-déjeuner, puis départ des participants."
-      }
-    ]
-  },
   "espagne-1000-bornes-mai-2027": {
     modele: "global",
     nb_jours: 4,

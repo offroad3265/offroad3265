@@ -7,18 +7,6 @@
 
 window.OFFROAD_RAIDS = [
   {
-    id: "maroc-2026",
-    pays: "maroc",
-    annee: 2026,
-    date: "08 → 13 NOV. 2026",
-    titre: "Maroc 2026 • Errachidia • Merzouga • Zagora",
-    statut: "EN COURS D’INSCRIPTION",
-    prix_solo: "2 400 €",
-    prix_duo: "2 800 €",
-    programme: "presentation-raid.html?id=maroc-2026",
-    lien: "presentation-raid.html?id=maroc-2026"
-  },
-  {
     id: "tunisie-2027",
     pays: "tunisie",
     annee: 2027,

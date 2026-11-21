@@ -3241,6 +3241,12 @@ body > *:not(.home-roadbook-margins){
 }
 </style>
 
+<style id="maroc-calendar-empty-2027">
+.country-calendar[data-country="maroc"] .no-announced-raid{
+  font-size:14px!important;line-height:1.5!important;color:#ddd;
+  white-space:normal;padding:10px;
+}
+</style>
 </head>
 <body>
 
@@ -3371,7 +3377,7 @@ body > *:not(.home-roadbook-margins){
   <path fill="currentColor" d="M6.62 10.79a15.46 15.46 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.61 21 3 13.39 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1.02l-2.2 2.2Z"/>
 </svg></a>
 
-    <a class="hotspot maroc" href="https://wa.me/33620933978?text=Bonjour%20OFFROAD%2032%2065%2C%20je%20souhaite%20des%20informations%20sur%20le%20raid%20Maroc%202026." target="_blank" rel="noopener" aria-label="Découvrir le Maroc"></a>
+    <a class="hotspot maroc" href="https://wa.me/33620933978?text=Bonjour%20OFFROAD%2032%2065%2C%20je%20souhaite%20des%20informations%20sur%20les%20prochains%20raids%20au%20Maroc%20en%202027." target="_blank" rel="noopener" aria-label="Découvrir le Maroc"></a>
     <a class="hotspot espagne" href="https://wa.me/33620933978?text=Bonjour%20OFFROAD%2032%2065%2C%20je%20souhaite%20des%20informations%20sur%20les%20raids%20Espagne." target="_blank" rel="noopener" aria-label="Découvrir l'Espagne"></a>
     <a class="hotspot sardaigne" href="https://wa.me/33620933978?text=Bonjour%20OFFROAD%2032%2065%2C%20je%20souhaite%20des%20informations%20sur%20les%20raids%20Sardaigne." target="_blank" rel="noopener" aria-label="Découvrir la Sardaigne"></a>
     <a class="hotspot tunisie" href="https://wa.me/33620933978?text=Bonjour%20OFFROAD%2032%2065%2C%20je%20souhaite%20être%20informé(e)%20du%20prochain%20raid%20Tunisie." target="_blank" rel="noopener" aria-label="Découvrir la Tunisie"></a>
@@ -3424,7 +3430,7 @@ body > *:not(.home-roadbook-margins){
   </div>
 </main>
 
-<script src="dates-raids.js?v=20261020-janvier"></script>
+<script src="dates-raids.js?v=20261121-maroc2027"></script>
 <script>
 const monthNames=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
 const dayNames=["L","M","M","J","V","S","D"];
@@ -3488,13 +3494,13 @@ function render(card,y,m){
 }
 document.querySelectorAll(".country-calendar").forEach(card=>{
   const select=card.querySelector(".month-select"), country=card.dataset.country;
-  let start=new Date(2026,7,1), end=new Date(2027,11,1);
+  let start=country==="maroc"?new Date(2027,0,1):new Date(2026,7,1), end=new Date(2027,11,1);
   for(let d=new Date(start);d<=end;d.setMonth(d.getMonth()+1)){
     let o=document.createElement("option");
     o.value=ym(d); o.textContent=monthNames[d.getMonth()]+" "+d.getFullYear();
     select.appendChild(o);
   }
-  let initial=country==="maroc"?"2026-11":country==="tunisie"?"2027-03":"2026-09";
+  let initial=country==="maroc"?"2027-01":country==="tunisie"?"2027-03":"2026-09";
   select.value=initial;
   let [y,m]=initial.split("-").map(Number); render(card,y,m-1);
   select.addEventListener("change",()=>{
@@ -3509,7 +3515,7 @@ document.querySelectorAll(".country-calendar").forEach(card=>{
 <script src="raid-status.js"></script>
 <script src="raid-manager.js"></script>
 <script src="raids-render.js"></script>
-<script src="programmes-raids.js?v=20261020-janvier-court"></script>
+<script src="programmes-raids.js?v=20261121-maroc2027"></script>
 <script src="raid-model.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
@@ -3530,11 +3536,12 @@ document.addEventListener("DOMContentLoaded",()=>{
     });
 
     const countryRaids=raids.filter(r=>r.pays===country);
-    const years=[...new Set(countryRaids.map(r=>Number(r.annee)))].sort((a,b)=>a-b);
+    const minimumYear=country==="maroc" ? 2027 : 0;
+    const years=[...new Set(countryRaids.map(r=>Number(r.annee)))].filter(y=>y>=minimumYear).sort((a,b)=>a-b);
 
     // Garder aussi quelques années disponibles pour les futurs ajouts.
     [currentYear,currentYear+1,currentYear+2].forEach(y=>{
-      if(!years.includes(y)) years.push(y);
+      if(y>=minimumYear && !years.includes(y)) years.push(y);
     });
     years.sort((a,b)=>a-b);
 
@@ -3548,10 +3555,10 @@ document.addEventListener("DOMContentLoaded",()=>{
       select.appendChild(opt);
     });
 
-    // Sélectionner la première année contenant un raid, sinon l'année courante.
+    // Le calendrier Maroc commence en 2027 ; les autres pays gardent leur logique.
     const firstRaidYear=countryRaids.length
-      ? Math.min(...countryRaids.map(r=>Number(r.annee)))
-      : currentYear;
+      ? Math.max(minimumYear,Math.min(...countryRaids.map(r=>Number(r.annee))))
+      : Math.max(minimumYear,currentYear);
     select.value=String(firstRaidYear);
 
     const list=document.createElement("div");
@@ -3564,7 +3571,9 @@ document.addEventListener("DOMContentLoaded",()=>{
         .sort((a,b)=>window.OFFROAD_RENDER_RAIDS.compareByDate(a,b));
 
       if(!rows.length){
-        list.innerHTML='<div class="no-announced-raid">Aucun raid annoncé pour cette année.</div>';
+        list.innerHTML=country==="maroc" && year===2027
+          ? '<div class="no-announced-raid">Prochains raids au Maroc en 2027 — dates à venir.</div>'
+          : '<div class="no-announced-raid">Aucun raid annoncé pour cette année.</div>';
         return;
       }
       list.innerHTML=rows.map(r=>`
@@ -3698,7 +3707,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 <script src="pages-config.js"></script>
-<script src="site-core.js"></script>
+<script src="site-core.js?v=20261121-maroc2027"></script>
 
 <style id="offroad-accueil-mobile-largeur-fluide">
 /* Correction ciblée V8.1 : accueil uniquement, <=760px */

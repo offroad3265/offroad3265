@@ -4,6 +4,19 @@
    la navigation, les couleurs et les contenus configurables.
    ========================================================= */
 (function(){
+  // Le raid Maroc de novembre 2026 est terminé : préserver ses anciens liens.
+  const retiredRaidViews=new Set([
+    "presentation-raid.html","detail-raid.html","inscription-raid.html",
+    "programme-raid.html","programme-detail.html","programme-universel.html",
+    "documents.html","fiche-individuelle-renseignements.html",
+    "contrat-inscription.html","cgv-offroad.html","conditions-vente-nomad.html"
+  ]);
+  const retiredRaidParams=new URLSearchParams(location.search||"");
+  if(retiredRaidViews.has(currentFile()) &&
+     ["id","raid","raid_id","voyage"].some(key=>retiredRaidParams.get(key)==="maroc-2026")){
+    location.replace("raids-maroc.html");
+    return;
+  }
   function currentFile(){
     const p=(location.pathname||"").split("/").pop();
     return p || "index.html";

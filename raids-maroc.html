@@ -752,7 +752,7 @@ nav .active{
 </div><a href="partenaires.html">Partenaires</a><a href="galerie.html">Galerie</a><a class="wa" href="https://wa.me/33620933978" target="_blank" rel="noopener">WhatsApp</a></nav></header><section class="hero"><div class="eyebrow">OFFROAD 32 65 • NOS RAIDS</div><h1>Raids <span class="orange">Maroc</span></h1><p>Dunes, pistes et grands espaces. Retrouvez ici les raids OFFROAD 32 65 programmés au Maroc.</p></section><main class="wrap">
   <section class="empty">
     <h2>PROCHAINES DATES À VENIR</h2>
-    <p>Les prochains raids OFFROAD 32 65 au Maroc seront annoncés ici.</p>
+    <p>Prochains raids au Maroc en 2027 — dates à venir.</p>
   </section>
 
   <section class="country-sync-raids" id="countrySyncRaids">
@@ -784,7 +784,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 </script>
 
 
-<script src="dates-raids.js?v=20261020-janvier"></script>
+<script src="dates-raids.js?v=20261121-maroc2027"></script>
 <script src="raid-status.js"></script>
 <script src="raid-manager.js"></script>
 <script src="raid-model.js"></script>
@@ -820,7 +820,7 @@ document.addEventListener("DOMContentLoaded",()=>{
   if(!list) return;
   const rows=window.OFFROAD_RENDER_RAIDS.byCountry("maroc");
   if(!rows.length){
-    list.innerHTML='<span class="country-sync-empty">Aucun raid annoncé pour le moment.</span>';
+    document.getElementById("countrySyncRaids").style.display="none";
     return;
   }
   list.innerHTML=rows.map(r=>{
@@ -875,7 +875,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 <script src="pages-config.js"></script>
-<script src="site-core.js?v=20260907-4"></script>
+<script src="site-core.js?v=20261121-maroc2027"></script>
 
 <script id="offroad-galerie-navigation-guard-global">
 document.addEventListener("DOMContentLoaded",()=>{

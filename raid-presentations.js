@@ -7,24 +7,6 @@
    ========================================================= */
 
 window.OFFROAD_RAID_PRESENTATIONS = {
-  "maroc-2026": {
-    kicker: "Raid off-road",
-    title: "Maroc 2026",
-    route: "Errachidia • Merzouga • Zagora",
-    intro: "Une aventure tout-terrain pensée comme un véritable voyage, entre pistes, dunes, bivouac, hébergements et moments de partage.",
-    video: "video-maroc-sans-texte.mp4",
-    videoSpeed: 0.75,
-    photos: [
-      "photos-maroc-2026/agence-maroc-1.jpg",
-      "photos-maroc-2026/agence-maroc-2.jpg",
-      "photos-maroc-2026/agence-maroc-3.jpg"
-    ],
-    highlights: [
-      { title:"Aventure & dépaysement", text:"Désert, dunes et grands espaces.", icon:"△" },
-      { title:"Convivialité & partage", text:"Une expérience humaine au sein du groupe.", icon:"◎" },
-      { title:"Encadrement OFFROAD 32 65", text:"Organisation, assistance et accompagnement pendant le raid.", icon:"◉" }
-    ]
-  },
 
   "espagne-aragon-tarragone-mai-2027": {
     kicker: "Raid off-road",
