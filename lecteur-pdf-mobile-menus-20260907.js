@@ -6,7 +6,7 @@
     "CONTRAT_D_INSCRIPTION_A_UN_RAID_OFFROAD_32_65.pdf": { output: "contrat-inscription-complete.pdf", id: "contrat-inscription", type: "Contrat d’inscription" },
     "CGV_OFFROAD_32_65.pdf": { output: "cgv-offroad-completees.pdf", id: "cgv-offroad", type: "Conditions Générales de Vente OFFROAD 32 65" },
     "CONDITIONS_VENTE_NOMAD_RAID_TRAVEL.pdf": { output: "conditions-nomad-completees.pdf", id: "conditions-vente-nomad", type: "Conditions de Vente NOMAD RAID Travel" },
-    "RIB_OFFROAD_32_65.pdf": { id: "rib-offroad", type: "RIB OFFROAD 32 65", readOnly: true }
+    "RIB_OFFROAD_32_65.pdf": { id: "rib-offroad", type: "RIB NOMAD RAID TRAVEL", readOnly: true }
   };
   var params = new URLSearchParams(location.search);
   var file = params.get("file") || "";
@@ -27,7 +27,8 @@
     document.body.classList.add("rib-page");
     sendDirect.hidden = true;
     document.getElementById("downloadRib").hidden = false;
-    document.querySelector("header p").textContent = "Consultez ou téléchargez le RIB OFFROAD 32 65.";
+    document.querySelector("header p").textContent = "Consultez ou téléchargez le RIB NOMAD RAID TRAVEL.";
+    document.title = "RIB NOMAD RAID TRAVEL | OFFROAD 32 65";
   }
 
   installMobileChoiceMenu();
@@ -45,7 +46,7 @@
       textLayerMode: 1
     });
     links.setViewer(viewer);
-    var pdfUrl = file === "CGV_OFFROAD_32_65.pdf" ? file + "?v=20260921-alignement" : file === "CONDITIONS_VENTE_NOMAD_RAID_TRAVEL.pdf" ? file + "?v=20260922-arcus-garantie" : file;
+    var pdfUrl = file === "RIB_OFFROAD_32_65.pdf" ? file + "?v=20261123-nomad-rib" : file === "CGV_OFFROAD_32_65.pdf" ? file + "?v=20260921-alignement" : file === "CONDITIONS_VENTE_NOMAD_RAID_TRAVEL.pdf" ? file + "?v=20260922-arcus-garantie" : file;
     var task = pdfjsLib.getDocument({ url: pdfUrl });
     task.promise.then(function (doc) {
       viewer.setDocument(doc);

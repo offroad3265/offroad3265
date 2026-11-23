@@ -81,15 +81,15 @@ window.OFFROAD_DOCUMENTS_CONFIG = {
       principal: true,
       ordre: 5,
       actif: true,
-      titre: "RIB OFFROAD 32 65",
-      titreCourt: "RIB OFFROAD 32 65",
+      titre: "RIB NOMAD RAID TRAVEL",
+      titreCourt: "RIB NOMAD RAID TRAVEL",
       menu: true,
       pageDocuments: true,
       inscription: false,
       obligatoire: false,
       remplissable: false,
       aRenvoyer: false,
-      page: "document-pdf-mobile-menus-v9-20260907.html?file=RIB_OFFROAD_32_65.pdf&return=documents.html",
+      page: "document-pdf-mobile-menus-v9-20260907.html?file=RIB_OFFROAD_32_65.pdf&return=documents.html&v=20261123-nomad-rib",
       fichier: "RIB_OFFROAD_32_65.pdf",
       instructionCourte: "Document bancaire à consulter ou télécharger."
     }

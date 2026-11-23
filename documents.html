@@ -532,6 +532,11 @@ main.wrap{display:flex!important;align-items:center!important;justify-content:ce
 .documents-open-button span{font-size:23px;line-height:1}
 @media(max-width:760px){main.wrap{width:100%!important;min-height:calc(100vh - 61px);padding:24px 16px 40px!important}.documents-selector-wrap{padding:26px 22px!important}.documents-selector-wrap .documents-select,.documents-selector-wrap .documents-open-button{width:100%!important;max-width:none!important}}
 </style>
+<style id="rib-nomad-mobile-label">
+@media(max-width:380px){
+  #document-select:has(option[data-doc-id="rib-offroad"]:checked){padding-right:30px;}
+}
+</style>
 </head>
 <body>
 <div id="documents-fixed-shell">
@@ -790,6 +795,6 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 <script src="offroad-document-send.js?v=20260930"></script>
-<script src="documents-config.js?v=8.9.32"></script>
+<script src="documents-config.js?v=20261123-nomad-rib"></script>
 <script src="documents-runtime.js?v=20260922-raid-context-2"></script>
 </body></html>
