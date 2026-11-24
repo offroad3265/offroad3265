@@ -46,7 +46,7 @@
       textLayerMode: 1
     });
     links.setViewer(viewer);
-    var pdfUrl = file === "RIB_OFFROAD_32_65.pdf" ? file + "?v=20261123-nomad-rib" : file === "CGV_OFFROAD_32_65.pdf" ? file + "?v=20260921-alignement" : file === "CONDITIONS_VENTE_NOMAD_RAID_TRAVEL.pdf" ? file + "?v=20260922-arcus-garantie" : file;
+    var pdfUrl = file === "RIB_OFFROAD_32_65.pdf" ? file + "?v=20261123-nomad-rib" : file === "CGV_OFFROAD_32_65.pdf" ? file + "?v=20260921-alignement" : file === "CONDITIONS_VENTE_NOMAD_RAID_TRAVEL.pdf" ? file + "?v=20261124-hiscox-apst" : file;
     var task = pdfjsLib.getDocument({ url: pdfUrl });
     task.promise.then(function (doc) {
       viewer.setDocument(doc);
