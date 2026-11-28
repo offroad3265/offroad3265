@@ -61,20 +61,6 @@
       },
       bouton_inscription: { taille_police_px: 14 }
     },
-    "espagne-bardegros-2026": {
-      sections: {
-        hero: true, programme: true, tarifs: true, note_prestations: true,
-        inclus: true, non_inclus: true, equipement: true, inscription: true
-      },
-      programme: {
-        titre_force: "LA BARDEGROS",
-        repartition: "moitie",
-        ecart_jour_parcours_px: 48,
-        espace_distance_jours_px: 18,
-        taille_descriptif_px: 13.5
-      },
-      bouton_inscription: { taille_police_px: 14 }
-    },
     "espagne-aragon-catalogne-avril-2027": {
       sections: {
         hero: true, programme: true, tarifs: true, note_prestations: true,

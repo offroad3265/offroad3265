@@ -43,18 +43,6 @@ window.OFFROAD_RAIDS = [
     lien: "presentation-raid.html?id=espagne-1000-bornes-mai-2027"
   },
   {
-    id: "espagne-bardegros-2026",
-    pays: "espagne",
-    annee: 2026,
-    date: "11 → 13 DÉC. 2026",
-    titre: "LA BARDEGROS",
-    statut: "COMPLET",
-    prix_solo: "675 €",
-    prix_duo: "975 €",
-    programme: "presentation-raid.html?id=espagne-bardegros-2026",
-    lien: "presentation-raid.html?id=espagne-bardegros-2026"
-  },
-  {
     id: "espagne-bardenas-2027",
     pays: "espagne",
     annee: 2027,

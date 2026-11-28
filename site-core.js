@@ -4,17 +4,23 @@
    la navigation, les couleurs et les contenus configurables.
    ========================================================= */
 (function(){
-  // Le raid Maroc de novembre 2026 est terminé : préserver ses anciens liens.
+  // Rediriger les anciens liens des raids retirés vers leur page pays.
   const retiredRaidViews=new Set([
     "presentation-raid.html","detail-raid.html","inscription-raid.html",
     "programme-raid.html","programme-detail.html","programme-universel.html",
     "documents.html","fiche-individuelle-renseignements.html",
     "contrat-inscription.html","cgv-offroad.html","conditions-vente-nomad.html"
   ]);
+  const retiredRaidDestinations=new Map([
+    ["maroc-2026","raids-maroc.html"],
+    ["espagne-bardegros-2026","raids-espagne.html"]
+  ]);
   const retiredRaidParams=new URLSearchParams(location.search||"");
-  if(retiredRaidViews.has(currentFile()) &&
-     ["id","raid","raid_id","voyage"].some(key=>retiredRaidParams.get(key)==="maroc-2026")){
-    location.replace("raids-maroc.html");
+  const retiredRaidId=["id","raid","raid_id","voyage"]
+    .map(key=>retiredRaidParams.get(key))
+    .find(id=>retiredRaidDestinations.has(id));
+  if(retiredRaidViews.has(currentFile()) && retiredRaidId){
+    location.replace(retiredRaidDestinations.get(retiredRaidId));
     return;
   }
   function currentFile(){

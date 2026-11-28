@@ -1398,7 +1398,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 </script>
 
 
-<script src="dates-raids.js?v=20261128-janvier-complet"></script>
+<script src="dates-raids.js?v=20261128-espagne2027"></script>
 <script src="raid-status.js"></script>
 <script src="raid-manager.js"></script>
 <script src="pays-raids.js"></script>
@@ -1490,11 +1490,12 @@ document.addEventListener("DOMContentLoaded",()=>{
     const countryRaids=raids.filter(r=>r.pays===country);
     const select=card.querySelector(".unified-year-select");
     const list=card.querySelector(".unified-raid-list");
-    const years=[...new Set(countryRaids.map(r=>Number(r.annee)))].filter(Boolean).sort((a,b)=>a-b);
-    [currentYear,currentYear+1,currentYear+2].forEach(y=>{if(!years.includes(y))years.push(y)});
+    const minimumYear=country==="espagne" ? 2027 : 0;
+    const years=[...new Set(countryRaids.map(r=>Number(r.annee)))].filter(y=>y && y>=minimumYear).sort((a,b)=>a-b);
+    [currentYear,currentYear+1,currentYear+2].forEach(y=>{if(y>=minimumYear && !years.includes(y))years.push(y)});
     years.sort((a,b)=>a-b);
     years.forEach(y=>select.insertAdjacentHTML("beforeend",`<option value="${y}">${y}</option>`));
-    select.value=String(countryRaids.length?Math.min(...countryRaids.map(r=>Number(r.annee))):currentYear);
+    select.value=String(Math.max(minimumYear,countryRaids.length?Math.min(...countryRaids.map(r=>Number(r.annee))):currentYear));
 
     const render=()=>{
       const year=Number(select.value);
@@ -1522,7 +1523,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 <script src="pages-config.js"></script>
-<script src="site-core.js?v=20261121-maroc2027"></script>
+<script src="site-core.js?v=20261128-espagne2027"></script>
 
 <script id="offroad-galerie-navigation-guard-global">
 document.addEventListener("DOMContentLoaded",()=>{

@@ -3430,7 +3430,7 @@ body > *:not(.home-roadbook-margins){
   </div>
 </main>
 
-<script src="dates-raids.js?v=20261128-janvier-complet"></script>
+<script src="dates-raids.js?v=20261128-espagne2027"></script>
 <script>
 const monthNames=["Janvier","Février","Mars","Avril","Mai","Juin","Juillet","Août","Septembre","Octobre","Novembre","Décembre"];
 const dayNames=["L","M","M","J","V","S","D"];
@@ -3494,13 +3494,13 @@ function render(card,y,m){
 }
 document.querySelectorAll(".country-calendar").forEach(card=>{
   const select=card.querySelector(".month-select"), country=card.dataset.country;
-  let start=country==="maroc"?new Date(2027,0,1):new Date(2026,7,1), end=new Date(2027,11,1);
+  let start=["maroc","espagne"].includes(country)?new Date(2027,0,1):new Date(2026,7,1), end=new Date(2027,11,1);
   for(let d=new Date(start);d<=end;d.setMonth(d.getMonth()+1)){
     let o=document.createElement("option");
     o.value=ym(d); o.textContent=monthNames[d.getMonth()]+" "+d.getFullYear();
     select.appendChild(o);
   }
-  let initial=country==="maroc"?"2027-01":country==="tunisie"?"2027-03":"2026-09";
+  let initial=["maroc","espagne"].includes(country)?"2027-01":country==="tunisie"?"2027-03":"2026-09";
   select.value=initial;
   let [y,m]=initial.split("-").map(Number); render(card,y,m-1);
   select.addEventListener("change",()=>{
@@ -3515,7 +3515,7 @@ document.querySelectorAll(".country-calendar").forEach(card=>{
 <script src="raid-status.js"></script>
 <script src="raid-manager.js"></script>
 <script src="raids-render.js"></script>
-<script src="programmes-raids.js?v=20261121-maroc2027"></script>
+<script src="programmes-raids.js?v=20261128-espagne2027"></script>
 <script src="raid-model.js"></script>
 <script>
 document.addEventListener("DOMContentLoaded",()=>{
@@ -3536,7 +3536,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     });
 
     const countryRaids=raids.filter(r=>r.pays===country);
-    const minimumYear=country==="maroc" ? 2027 : 0;
+    const minimumYear=["maroc","espagne"].includes(country) ? 2027 : 0;
     const years=[...new Set(countryRaids.map(r=>Number(r.annee)))].filter(y=>y>=minimumYear).sort((a,b)=>a-b);
 
     // Garder aussi quelques années disponibles pour les futurs ajouts.
@@ -3555,7 +3555,7 @@ document.addEventListener("DOMContentLoaded",()=>{
       select.appendChild(opt);
     });
 
-    // Le calendrier Maroc commence en 2027 ; les autres pays gardent leur logique.
+    // Les calendriers Maroc et Espagne commencent en 2027.
     const firstRaidYear=countryRaids.length
       ? Math.max(minimumYear,Math.min(...countryRaids.map(r=>Number(r.annee))))
       : Math.max(minimumYear,currentYear);
@@ -3707,7 +3707,7 @@ document.addEventListener("DOMContentLoaded",()=>{
 
 
 <script src="pages-config.js"></script>
-<script src="site-core.js?v=20261121-maroc2027"></script>
+<script src="site-core.js?v=20261128-espagne2027"></script>
 
 <style id="offroad-accueil-mobile-largeur-fluide">
 /* Correction ciblée V8.1 : accueil uniquement, <=760px */
