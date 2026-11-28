@@ -60,7 +60,7 @@ window.OFFROAD_RAIDS = [
     annee: 2027,
     date: "DU 15 AU 17 JANVIER 2027",
     titre: "Des Pyrénées à la Méditerranée",
-    statut: "EN COURS D’INSCRIPTION",
+    statut: "COMPLET",
     prix_solo: "675 €",
     prix_duo: "975 €",
     programme: "presentation-raid.html?id=espagne-bardenas-2027",
