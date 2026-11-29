@@ -1490,7 +1490,7 @@ document.addEventListener("DOMContentLoaded",()=>{
     const countryRaids=raids.filter(r=>r.pays===country);
     const select=card.querySelector(".unified-year-select");
     const list=card.querySelector(".unified-raid-list");
-    const minimumYear=country==="espagne" ? 2027 : 0;
+    const minimumYear=["maroc","espagne"].includes(country) ? 2027 : 0;
     const years=[...new Set(countryRaids.map(r=>Number(r.annee)))].filter(y=>y && y>=minimumYear).sort((a,b)=>a-b);
     [currentYear,currentYear+1,currentYear+2].forEach(y=>{if(y>=minimumYear && !years.includes(y))years.push(y)});
     years.sort((a,b)=>a-b);
